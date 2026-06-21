@@ -90,22 +90,10 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 
 DATABASES = {
-
-    'default': {
-
-        'ENGINE': 'django.db.backends.postgresql',
-
-        'NAME': 'rentbizz_db',
-
-        'USER': 'postgres',
-
-        'PASSWORD': 'rentbizz123',
-
-        'HOST': 'localhost',
-
-        'PORT': '5432',
-    }
-
+    'default': dj_database_url.config(
+        default='postgres://postgres:rentbizz123@localhost:5432/rentbizz_db',
+        conn_max_age=600
+    )
 }
 
 
